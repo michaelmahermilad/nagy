@@ -1,0 +1,214 @@
+@import url('./themes.css');
+@import url('./components.css');
+@import url('./responsive.css');
+
+:root {
+    font-family: Inter, Cairo, system-ui, sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    --container: 1300px;
+    --radius: 22px;
+    --space: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(ellipse at 90% 0, color-mix(in srgb, var(--accent) 17%, transparent), transparent 34rem),
+        var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.65;
+    transition: background-color .25s, color .25s;
+}
+
+body[dir="rtl"] {
+    font-family: Cairo, Inter, sans-serif
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+button,
+input,
+textarea {
+    font: inherit
+}
+
+button {
+    cursor: pointer
+}
+
+::selection {
+    background: var(--primary);
+    color: white
+}
+
+.container {
+    width: min(calc(100% - 2rem), var(--container));
+    margin-inline: auto
+}
+
+.section {
+    padding-block: var(--space);
+    scroll-margin-top: 5rem;
+}
+
+.section:nth-of-type(even) {
+    background: color-mix(in srgb, var(--surface-2) 55%, transparent);
+}
+
+.section-heading {
+    max-width: 680px;
+    margin: 0 0 2rem
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.muted {
+    color: var(--muted)
+}
+
+.loading {
+    padding: 3rem;
+    text-align: center
+}
+
+.skip-link {
+    position: absolute;
+    inset-inline-start: -9999px;
+    top: 1rem;
+    background: var(--surface);
+    padding: .75rem 1rem;
+    z-index: 1000
+}
+
+.skip-link:focus {
+    inset-inline-start: 1rem
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0
+}
+
+
+  .card {
+    border-radius: 12px;
+    overflow: hidden;
+
+   
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    box-shadow: var(--shadow);
+    transition: transform .25s, border-color .25s
+ 
+  }
+
+  /* First section: Title */
+  .card-title {
+    padding: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    border-bottom: 1px solid #eee;
+  }
+
+  /* Second section: Description */
+  .card-description {
+    padding: 15px;
+    line-height: 1.5;
+  }
+
+  .description-text {
+    display: inline;
+  }
+
+  .description-text.collapsed {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .toggle-description {
+    color: #007bff;
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: 4px;
+    border: none;
+    background: none;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  /* Third section: Media */
+  .card-media {
+    width: 100%;
+  }
+
+  .card-media img,
+  .card-media video {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .card-media img {
+    max-height: 220px;
+  }
+
+
+    .tiktok-wrapper {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      overflow: hidden;
+      border-radius: inherit;
+      justify-content: center;
+    }
+
+    /* Ensures the TikTok embed fits small mobile screens properly */
+    .tiktok-embed {
+      width: 100% !important;
+      min-width: unset !important;
+      max-width: 100% !important;
+      margin: 0 auto !important;
+    }
