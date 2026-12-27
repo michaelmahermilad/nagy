@@ -97,6 +97,28 @@ export function initTikTokVideoLoaders() {
     );
   });
 }
+let facebookResizeHandlerInstalled = false;
+let facebookResizeTimer;
+function fitFacebookEmbeds() {
+  document.querySelectorAll(".facebook-embed iframe[data-facebook-page]").forEach((frame) => {
+    const embed = frame.closest(".facebook-embed");
+    const width = Math.max(180, Math.min(480, Math.floor(embed.clientWidth)));
+    const pageUrl = new URL(frame.src);
+    if (pageUrl.searchParams.get("width") === String(width)) return;
+    pageUrl.searchParams.set("width", String(width));
+    frame.width = String(width);
+    frame.src = pageUrl.toString();
+  });
+}
+export function initFacebookEmbed() {
+  fitFacebookEmbeds();
+  if (facebookResizeHandlerInstalled) return;
+  window.addEventListener("resize", () => {
+    window.clearTimeout(facebookResizeTimer);
+    facebookResizeTimer = window.setTimeout(fitFacebookEmbeds, 150);
+  });
+  facebookResizeHandlerInstalled = true;
+}
 const specialtyIcons = {
   people: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20v-1.5a5.5 5.5 0 0 1 11 0V20"/><path d="M16 5.5a3 3 0 0 1 0 5.8"/><path d="M17 15a5 5 0 0 1 3.5 4.8V20"/></svg>`,
   relationships: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 13 4-4"/><path d="M8 16H7a5 5 0 0 1 0-10h4"/><path d="M16 8h1a5 5 0 0 1 0 10h-4"/></svg>`,
@@ -195,6 +217,7 @@ export function renderSection(name, config, lang) {
             width="500"
             height="700"
             loading="lazy"
+            data-facebook-page
             scrolling="no"
             frameborder="0"
             allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
