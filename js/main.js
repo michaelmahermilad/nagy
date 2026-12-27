@@ -86,6 +86,6 @@ document.addEventListener("submit", (event) => {
     lang === "ar"
       ? `مرحبًا،\n\nأتمنى أن تكونوا بخير. أود التواصل معكم بخصوص ما يلي:\n\n${message}\n\nالاسم: ${name}\nالبريد الإلكتروني: ${email}\n\nشكرًا لكم على وقتكم واهتمامكم، وأتطلع إلى ردكم.\n\nمع خالص التقدير`
       : `Hello,\n\nI hope you are well. I am contacting you regarding the following:\n\n${message}\n\nName: ${name}\nEmail: ${email}\n\nThank you for your time and consideration. I look forward to your response.\n\nKind regards`;
-  const whatsappUrl = `https://wa.me/201066764406?text=${encodeURIComponent(whatsappMessage)}`;
+  const whatsappUrl = `https://wa.me/201552825828?text=${encodeURIComponent(whatsappMessage)}`;
   window.location.assign(whatsappUrl);
 });
