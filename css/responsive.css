@@ -3,6 +3,10 @@
         grid-template-columns: 1fr
     }
 
+    .specialties-layout {
+        grid-template-columns: 1fr;
+    }
+
     .hero-copy {
         max-width: 720px;
         margin-inline: auto;
@@ -50,6 +54,10 @@
 @media(max-width:560px) {
     .cards {
         grid-template-columns: 1fr
+    }
+
+    .specialty-grid {
+        grid-template-columns: 1fr;
     }
 
     .nav {

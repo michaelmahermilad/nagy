@@ -1,6 +1,6 @@
 import { applyPreferences, savePreference } from "./core/preferences.js";
 import { renderWebsite } from "./renderer.js";
-import { toggleDescription } from "./components/sections.js";
+import { initTikTokVideoLoaders, toggleDescription } from "./components/sections.js";
 import { initAnimations } from "./animations.js";
 const site = document.body.dataset.site;
 const app = document.querySelector("#app");
@@ -32,6 +32,7 @@ function render() {
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   document.body.dir = lang === "ar" ? "rtl" : "ltr";
   renderWebsite(config, lang, theme);
+  initTikTokVideoLoaders();
   initAnimations();
 }
 render();

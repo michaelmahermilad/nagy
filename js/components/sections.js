@@ -27,7 +27,7 @@ export function toggleDescription(button) {
     image.style.display = type === "image" ? "block" : "none";
     video.style.display = type === "video" ? "block" : "none";
   }
-function card(title, body,lovey, i = 0) {
+function card(title, body, lovey, loadingLabel, i = 0) {
   return `
   
   
@@ -59,7 +59,11 @@ function card(title, body,lovey, i = 0) {
     <!-- Choose image or video -->
 
   ${lovey ? `
-    <iframe height="578" width="100%" src="https://www.tiktok.com/player/v1/${lovey}?music_info=1&description=1&autoplay=1&muted=1&embed_from=embed_page" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" title="" allowfullscreen loading="lazy"></iframe>
+    <div class="video-loader" role="status">
+      <span class="video-loader-spinner" aria-hidden="true"></span>
+      <span class="sr-only">${esc(loadingLabel)}</span>
+    </div>
+    <iframe height="578" width="100%" src="https://www.tiktok.com/player/v1/${lovey}?music_info=1&description=1&autoplay=1&muted=1&embed_from=embed_page" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" title="${esc(title)}" allowfullscreen loading="lazy" data-video-embed></iframe>
     
     ` : ``}
     
@@ -81,13 +85,68 @@ function card(title, body,lovey, i = 0) {
   
   `;
 }
-function grid(items) {
-  return `<div class="cards">${items.map((item, i) => card(item[0], item[1], item[2],i)).join("")}</div>`;
+function grid(items, loadingLabel = ui.en.loadingVideo) {
+  return `<div class="cards">${items.map((item, i) => card(item[0], item[1], item[2], loadingLabel, i)).join("")}</div>`;
 }
+export function initTikTokVideoLoaders() {
+  document.querySelectorAll(".card-media iframe[data-video-embed]").forEach((frame) => {
+    frame.addEventListener(
+      "load",
+      () => frame.closest(".card-media")?.classList.add("is-video-loaded"),
+      { once: true },
+    );
+  });
+}
+const specialtyIcons = {
+  people: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20v-1.5a5.5 5.5 0 0 1 11 0V20"/><path d="M16 5.5a3 3 0 0 1 0 5.8"/><path d="M17 15a5 5 0 0 1 3.5 4.8V20"/></svg>`,
+  relationships: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 13 4-4"/><path d="M8 16H7a5 5 0 0 1 0-10h4"/><path d="M16 8h1a5 5 0 0 1 0 10h-4"/></svg>`,
+  "self-awareness": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/><path d="M19 3v4"/><path d="M17 5h4"/></svg>`,
+  communication: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8"/><path d="M8 12h5"/></svg>`,
+  empowerment: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4"/><path d="M12 16V8"/><path d="M17 16V4"/><path d="m5 9 6-5 4 3 4-4"/></svg>`,
+};
 export function renderSection(name, config, lang) {
   const c = config.content[lang];
   const t = ui[lang];
   let inner = "";
+  if (name === "specialties") {
+    const specialties = c.supportingSpecialties
+      .map(
+        ([icon, title, description], i) => `
+          <article class="specialty-card reveal reveal-delay-${Math.min(i, 3)}">
+            <span class="specialty-icon">${specialtyIcons[icon]}</span>
+            <h3>${esc(title)}</h3>
+            <p>${esc(description)}</p>
+          </article>`,
+      )
+      .join("");
+    inner = `
+      <div class="section-heading">
+        <span class="eyebrow">${esc(c.specialtiesEyebrow)}</span>
+        <h2 class="section-title">${esc(c.specialtiesTitle)}</h2>
+        <p class="muted">${esc(c.specialtiesIntro)}</p>
+      </div>
+      <div class="faith-principle">
+        <span class="faith-principle-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>
+        </span>
+        <div>
+          <p class="faith-principle-label">${esc(c.faithPrincipleLabel)}</p>
+          <p class="faith-principle-text">${esc(c.faithPrinciple)}</p>
+        </div>
+      </div>
+      <div class="specialties-layout">
+        <article class="specialty-feature reveal">
+          <span class="specialty-icon">${specialtyIcons.people}</span>
+          <p class="specialty-kicker">${esc(c.primarySpecialtyLabel)}</p>
+          <h3>${esc(c.primarySpecialty)}</h3>
+          <p>${esc(c.primarySpecialtyDescription)}</p>
+        </article>
+        <div class="specialty-support">
+          <h3 class="specialty-support-title">${esc(c.supportingSpecialtiesLabel)}</h3>
+          <div class="specialty-grid">${specialties}</div>
+        </div>
+      </div>`;
+  }
   if (name === "about")
     inner = `<div class="section-heading"><span class="eyebrow">${t.about}</span><h2 class="section-title">${esc(c.aboutTitle)}</h2><p class="muted">${esc(c.about)}</p></div>`;
   if (["work", "talks", "benefits"].includes(name)) {
@@ -99,7 +158,7 @@ export function renderSection(name, config, lang) {
   if (name === "process")
     inner = `<div class="section-heading"><span class="eyebrow">${t.process}</span><h2 class="section-title">${esc(c.processTitle)}</h2></div>${grid(c.process)}`;
   if (name === "testimonials")
-    inner = `<div class="section-heading"><span class="eyebrow">${t.testimonials}</span><h2 class="section-title">${esc(c.testimonialsTitle)}</h2></div>${grid(c.testimonials)}`;
+    inner = `<div class="section-heading"><span class="eyebrow">${t.testimonials}</span><h2 class="section-title">${esc(c.testimonialsTitle)}</h2></div>${grid(c.testimonials, t.loadingVideo)}`;
   if (name === "contact")
     inner = `<div class="section-heading"><span class="eyebrow">${t.contact}</span><h2 class="section-title">${esc(c.contactTitle)}</h2><p class="muted">${esc(c.contact)}</p></div><form class="contact-form" id="contact-form"><label><span class="sr-only">${t.name}</span><input class="field" name="name" required maxlength="100" placeholder="${t.name}"></label><label><span class="sr-only">${t.email}</span><input class="field" name="email" type="email" required maxlength="160" placeholder="${t.email}"></label><label><span class="sr-only">${t.message}</span><textarea class="field" name="message" required maxlength="2000" rows="4" placeholder="${t.message}"></textarea></label><button class="button button-primary" type="submit">${t.send}</button><p class="muted">${t.formNote}</p><p class="notice" id="form-notice" role="status"></p></form>`;
   return `<section class="section" id="${name}"><div class="container">${inner}</div></section>`;

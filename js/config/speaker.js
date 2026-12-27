@@ -13,26 +13,27 @@ export default {
 
   hero: {
     en: {
-      eyebrow: 'SPEAKER • PERSONAL DEVELOPMENT • COACH',
-      title: 'Become the person you were meant to be.',
+      eyebrow: 'HUMAN DEVELOPMENT • RELATIONSHIPS • COACHING',
+      title: 'Success starts within. Relationships make the difference.',
       description:
-        'Your past does not define your future. Discover the power of your mindset, unlock your potential, and take meaningful steps toward the life you envision.',
+        'Grow with self-awareness, communicate with care, and put God first on your path to a balanced, successful life.',
       primary: 'Invite Naji to Speak',
       secondary: 'Discover the Message',
-      visual: "./assets/images/nagyebrahim.png"
+      visual: "./assets/images/nagyebrahim.jpg"
     },
     ar: {
-      eyebrow: 'متحدث • مدرب تنمية بشرية • ملهم',
-      title: 'كن الشخص الذي ارادك الله أن تكونه.',
+      eyebrow: 'تطوير الإنسان • العلاقات • التدريب والتمكين',
+      title: 'النجاح يبدأ من داخلك.. وعلاقاتك تصنع الفرق.',
       description:
-        'ماضيك لا يحدد مستقبلك. اكتشف قوة تفكيرك، وأطلق إمكانياتك، وابدأ خطوات حقيقية نحو الحياة التي تطمح إليها.',
+        'طوّر ذاتك، وتواصل بوعي، واجعل الله أولًا في طريقك نحو حياة متوازنة ونجاح حقيقي.',
       primary: 'ادعُ ناجي لإلقاء محاضرة',
       secondary: 'اكتشف ذاتك',
-      visual: './assets/images/nagyebrahim.png'
+      visual: './assets/images/nagyebrahim.jpg'
     }
   },
 
   sections: [
+    'specialties',
     'about',
     'talks',
     'testimonials',
@@ -41,10 +42,44 @@ export default {
 
   content: {
     en: {
-      aboutTitle: 'A new perspective. A stronger you.',
+      specialtiesEyebrow: 'Areas of expertise',
+      specialtiesTitle: 'Human development. Stronger relationships.',
+      specialtiesIntro:
+        'A practical focus on understanding yourself, growing with purpose, and building healthier relationships.',
+      faithPrincipleLabel: 'Guiding principle',
+      faithPrinciple: 'Put God first in life.',
+      primarySpecialtyLabel: 'Primary specialization',
+      primarySpecialty: 'Human Development & Relationships',
+      primarySpecialtyDescription:
+        'Supporting people in personal growth and in building more conscious, balanced relationships.',
+      supportingSpecialtiesLabel: 'Supporting specializations',
+      supportingSpecialties: [
+        [
+          'relationships',
+          'Relationships & Premarital Preparation',
+          'Building awareness and readiness for healthier, more intentional partnerships.'
+        ],
+        [
+          'self-awareness',
+          'Self-Awareness & Personal Development',
+          'Understanding yourself, your strengths, and your values to create purposeful growth.'
+        ],
+        [
+          'communication',
+          'Communication & Emotional Intelligence',
+          'Developing empathy, clearer communication, and emotional awareness.'
+        ],
+        [
+          'empowerment',
+          'Training & Empowerment',
+          'Turning insight into practical skills, confidence, and action.'
+        ]
+      ],
+
+      aboutTitle: 'Human development starts with self-awareness.',
 
       about:
-        'Every person has untapped potential and the ability to create a meaningful future. The journey begins with a change in perspective. Through inspiring conversations, practical insights, and powerful messages, Naji Ibrahim focuses on helping people build confidence, overcome limiting beliefs, discover their purpose, and move forward with clarity and courage. Because real transformation begins from within.',
+        'Nagy Ebrahim’s primary specialization is human development and relationships. Through practical guidance, training, and empowerment, he focuses on self-awareness, personal growth, communication, emotional intelligence, and building healthier relationships, including premarital preparation, with putting God first as a guiding principle.',
 
       talksTitle: 'Ideas that inspire. Lessons that transform.',
 
@@ -110,10 +145,44 @@ export default {
     },
 
     ar: {
-      aboutTitle: 'نظرة جديدة للحياة... وشخصية أقوى.',
+      specialtiesEyebrow: 'مجالات التخصص',
+      specialtiesTitle: 'تطوير الإنسان.. وعلاقات أكثر وعيًا.',
+      specialtiesIntro:
+        'مجالات عملية تساعد على فهم الذات، والنمو بوعي، وبناء علاقات أكثر صحة واتزانًا.',
+      faithPrincipleLabel: 'مبدأ موجّه',
+      faithPrinciple: 'أن يكون الله أولًا في حياتك.',
+      primarySpecialtyLabel: 'التخصص الرئيسي',
+      primarySpecialty: 'تطوير الإنسان والعلاقات',
+      primarySpecialtyDescription:
+        'دعم الأفراد في رحلة تطوير الذات وبناء علاقات أكثر وعيًا واتزانًا.',
+      supportingSpecialtiesLabel: 'التخصصات المساندة',
+      supportingSpecialties: [
+        [
+          'relationships',
+          'العلاقات والتأهيل لما قبل الزواج',
+          'بناء الوعي والاستعداد لعلاقات أكثر صحة ووضوحًا.'
+        ],
+        [
+          'self-awareness',
+          'الوعي الذاتي وتطوير الذات',
+          'فهم الذات ونقاط القوة والقيم لصناعة نمو هادف.'
+        ],
+        [
+          'communication',
+          'التواصل والذكاء العاطفي',
+          'تعزيز التعاطف والتواصل الواضح والوعي بالمشاعر.'
+        ],
+        [
+          'empowerment',
+          'التدريب والتمكين',
+          'تحويل المعرفة إلى مهارات عملية وثقة وخطوات مؤثرة.'
+        ]
+      ],
+
+      aboutTitle: 'وعي أكبر بالذات.. وعلاقات أكثر اتزانًا.',
 
       about:
-        'يمتلك كل إنسان إمكانيات لم يكتشفها بعد، وقدرة على صناعة مستقبل أكثر قيمة ومعنى. وتبدأ الرحلة بتغيير طريقة رؤيتنا لأنفسنا وللحياة. من خلال الحوارات الملهمة والأفكار العملية والرسائل المؤثرة، يركز ناجي إبراهيم على مساعدة الأشخاص في بناء الثقة بالنفس، والتغلب على المعتقدات المحدودة، واكتشاف أهدافهم، والمضي قدمًا بوضوح وشجاعة. لأن التغيير الحقيقي يبدأ من الداخل.',
+        'التخصص الرئيسي لناجي إبراهيم هو تطوير الإنسان والعلاقات. ومن خلال التوجيه العملي والتدريب والتمكين، يركز على تعزيز الوعي الذاتي وتطوير الذات والتواصل والذكاء العاطفي، إلى جانب العلاقات والتأهيل لما قبل الزواج، مع التأكيد على جعل الله أولًا في الحياة.',
 
       talksTitle: 'أفكار تلهمك... ورسائل تصنع التغيير.',
 
