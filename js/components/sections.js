@@ -159,6 +159,50 @@ export function renderSection(name, config, lang) {
     inner = `<div class="section-heading"><span class="eyebrow">${t.process}</span><h2 class="section-title">${esc(c.processTitle)}</h2></div>${grid(c.process)}`;
   if (name === "testimonials")
     inner = `<div class="section-heading"><span class="eyebrow">${t.testimonials}</span><h2 class="section-title">${esc(c.testimonialsTitle)}</h2></div>${grid(c.testimonials, t.loadingVideo)}`;
+  if (name === "facebook") {
+    const pagePluginUrl = new URL("https://www.facebook.com/plugins/page.php");
+    pagePluginUrl.searchParams.set("href", config.facebookUrl);
+    pagePluginUrl.searchParams.set("tabs", "timeline");
+    pagePluginUrl.searchParams.set("width", "500");
+    pagePluginUrl.searchParams.set("height", "700");
+    pagePluginUrl.searchParams.set("small_header", "false");
+    pagePluginUrl.searchParams.set("adapt_container_width", "true");
+    pagePluginUrl.searchParams.set("hide_cover", "false");
+    pagePluginUrl.searchParams.set("show_facepile", "true");
+    inner = `
+      <div class="section-heading">
+        <span class="eyebrow">${t.facebook}</span>
+        <h2 class="section-title">${esc(c.facebookTitle)}</h2>
+      </div>
+      <div class="facebook-panel">
+        <aside class="facebook-side-card">
+          <span class="facebook-side-mark" aria-hidden="true">f</span>
+          <p class="facebook-side-label">${t.facebook}</p>
+          <h3>${esc(config.brand[lang])}</h3>
+          <p class="facebook-side-description">${esc(c.facebookDescription)}</p>
+          <p class="facebook-side-handle" dir="ltr">facebook.com/${esc(config.facebookHandle)}</p>
+          <img
+            class="facebook-side-portrait"
+            src="${esc(config.hero[lang].visual)}"
+            alt=""
+            loading="lazy"
+            decoding="async">
+        </aside>
+        <div class="facebook-embed">
+          <iframe
+            src="${esc(pagePluginUrl.toString())}"
+            title="${esc(c.facebookFrameTitle)}"
+            width="500"
+            height="700"
+            loading="lazy"
+            scrolling="no"
+            frameborder="0"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin">
+          </iframe>
+        </div>
+      </div>`;
+  }
   if (name === "contact")
     inner = `<div class="section-heading"><span class="eyebrow">${t.contact}</span><h2 class="section-title">${esc(c.contactTitle)}</h2><p class="muted">${esc(c.contact)}</p></div><form class="contact-form" id="contact-form"><label><span class="sr-only">${t.name}</span><input class="field" name="name" required maxlength="100" placeholder="${t.name}"></label><label><span class="sr-only">${t.email}</span><input class="field" name="email" type="email" required maxlength="160" placeholder="${t.email}"></label><label><span class="sr-only">${t.message}</span><textarea class="field" name="message" required maxlength="2000" rows="4" placeholder="${t.message}"></textarea></label><button class="button button-primary" type="submit">${t.send}</button><p class="muted">${t.formNote}</p><p class="notice" id="form-notice" role="status"></p></form>`;
   return `<section class="section" id="${name}"><div class="container">${inner}</div></section>`;

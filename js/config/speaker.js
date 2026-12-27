@@ -5,6 +5,8 @@ export default {
   palette: 'emerald',
   initialTheme: 'light',
   tiktokHandle: 'nagyibrahiem0',
+  facebookUrl: 'https://www.facebook.com/nagy.ibrahim',
+  facebookHandle: 'nagy.ibrahim',
 
   brand: {
     en: 'Nagy Ebrahim',
@@ -37,6 +39,7 @@ export default {
     'about',
     'talks',
     'testimonials',
+    'facebook',
     'contact'
   ],
 
@@ -138,6 +141,11 @@ export default {
         ]
       ],
 
+      facebookTitle: 'Connect with Naji on Facebook.',
+      facebookDescription:
+        'Follow Naji’s page for updates, insights, and new content.',
+      facebookFrameTitle: 'Nagy Ebrahim Facebook page timeline',
+
       contactTitle: 'Let’s inspire your audience together.',
 
       contact:
@@ -221,6 +229,11 @@ export default {
           '7636094013845605650'
         ]
       ],
+
+      facebookTitle: 'تابع ناجي على فيسبوك.',
+      facebookDescription:
+        'تابع صفحة ناجي للاطلاع على التحديثات والأفكار والمحتوى الجديد.',
+      facebookFrameTitle: 'الجدول الزمني لصفحة ناجي إبراهيم على فيسبوك',
 
       contactTitle: 'لنلهم جمهورك ونصنع تأثيرًا معًا.',
 

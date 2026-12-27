@@ -386,6 +386,155 @@
     font-weight: 750;
 }
 
+.facebook-header-link {
+    display: grid;
+    width: 2.65rem;
+    aspect-ratio: 1;
+    place-items: center;
+    flex: 0 0 auto;
+    border: 1px solid #1877f2;
+    border-radius: 50%;
+    background: #1877f2;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1;
+    transition: transform .2s, background-color .2s;
+}
+
+.facebook-header-link:hover {
+    transform: translateY(-1px);
+    background: #0866ff;
+}
+
+.facebook-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: clamp(1rem, 3vw, 2rem);
+}
+
+.facebook-embed {
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    box-shadow: var(--shadow);
+}
+
+.facebook-embed iframe {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: 700px;
+    border: 0;
+}
+
+.facebook-side-card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 700px;
+    overflow: hidden;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-radius: var(--radius);
+    background: linear-gradient(145deg, #0b3d78, #1877f2);
+    box-shadow: var(--shadow);
+    color: #fff;
+}
+
+.facebook-side-card::after {
+    position: absolute;
+    z-index: 0;
+    inset-inline-end: -6rem;
+    inset-block-end: -8rem;
+    width: 18rem;
+    height: 18rem;
+    border: 1px solid rgb(255 255 255 / 24%);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2rem rgb(255 255 255 / 8%);
+    content: "";
+    pointer-events: none;
+}
+
+.facebook-side-mark {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 3.5rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 1rem;
+    background: #fff;
+    color: #1877f2;
+    font-family: Arial, sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.facebook-side-label {
+    position: relative;
+    z-index: 1;
+    margin: 1.25rem 0 .4rem;
+    font-size: .85rem;
+    font-weight: 750;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.facebook-side-card h3 {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 1rem;
+    color: #fff;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    line-height: 1.15;
+}
+
+.facebook-side-description {
+    position: relative;
+    z-index: 1;
+    max-width: 30rem;
+    margin: 0;
+    color: rgb(255 255 255 / 88%);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.facebook-side-handle {
+    position: relative;
+    z-index: 1;
+    margin: 1.5rem 0 0;
+    padding: .55rem .85rem;
+    border: 1px solid rgb(255 255 255 / 40%);
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 700;
+}
+
+.facebook-side-portrait {
+    position: absolute;
+    z-index: 0;
+    inset-inline-end: -2rem;
+    inset-block-end: -3rem;
+    width: min(44%, 250px);
+    aspect-ratio: 4 / 5;
+    border: 6px solid rgb(255 255 255 / 50%);
+    border-radius: 48% 48% 24px 24px;
+    object-fit: cover;
+    object-position: center 32%;
+    opacity: .38;
+    transform: rotate(-8deg);
+}
+
 .card {
     position: relative;
     background: var(--surface);

@@ -29,6 +29,14 @@
         grid-template-columns: repeat(2, minmax(0, 1fr))
     }
 
+    .facebook-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .facebook-side-card {
+        min-height: 480px;
+    }
+
     .nav-links {
         display: none;
         position: absolute;
@@ -60,8 +68,34 @@
         grid-template-columns: 1fr;
     }
 
+    .facebook-side-card {
+        min-height: 520px;
+        padding: 1.5rem;
+    }
+
+    .facebook-side-portrait {
+        width: min(55%, 200px);
+    }
+
     .nav {
-        min-height: 68px
+        min-height: 68px;
+        gap: .4rem;
+    }
+
+    .nav-actions {
+        gap: .3rem;
+    }
+
+    .brand {
+        font-size: 1rem;
+    }
+
+    .facebook-header-link {
+        width: 2.3rem;
+    }
+
+    .select-button {
+        padding: .5rem .55rem;
     }
 
     .nav-links {
