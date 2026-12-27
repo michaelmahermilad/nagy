@@ -419,7 +419,6 @@
     display: flex;
     justify-content: center;
     min-width: 0;
-    overflow: hidden;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--surface-2);
@@ -429,7 +428,7 @@
 .facebook-embed iframe {
     display: block;
     width: 100%;
-    max-width: 500px;
+    max-width: 480px;
     height: 700px;
     border: 0;
 }
@@ -523,16 +522,15 @@
 .facebook-side-portrait {
     position: absolute;
     z-index: 0;
-    inset-inline-end: -2rem;
-    inset-block-end: -3rem;
-    width: min(44%, 250px);
+    inset-inline-end: 1rem;
+    inset-block-end: 1rem;
+    width: min(36%, 230px);
     aspect-ratio: 4 / 5;
     border: 6px solid rgb(255 255 255 / 50%);
     border-radius: 48% 48% 24px 24px;
     object-fit: cover;
     object-position: center 32%;
-    opacity: .38;
-    transform: rotate(-8deg);
+    opacity: .3;
 }
 
 .card {

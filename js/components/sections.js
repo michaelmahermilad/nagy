@@ -163,7 +163,7 @@ export function renderSection(name, config, lang) {
     const pagePluginUrl = new URL("https://www.facebook.com/plugins/page.php");
     pagePluginUrl.searchParams.set("href", config.facebookUrl);
     pagePluginUrl.searchParams.set("tabs", "timeline");
-    pagePluginUrl.searchParams.set("width", "500");
+    pagePluginUrl.searchParams.set("width", "480");
     pagePluginUrl.searchParams.set("height", "700");
     pagePluginUrl.searchParams.set("small_header", "false");
     pagePluginUrl.searchParams.set("adapt_container_width", "true");

@@ -24,17 +24,19 @@
     }
 }
 
-@media(max-width:800px) {
-    .cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr))
-    }
-
+@media(max-width:1100px) {
     .facebook-panel {
         grid-template-columns: 1fr;
     }
 
     .facebook-side-card {
         min-height: 480px;
+    }
+}
+
+@media(max-width:800px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
     }
 
     .nav-links {
