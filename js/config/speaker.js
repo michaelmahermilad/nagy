@@ -5,8 +5,8 @@ export default {
   palette: 'emerald',
   initialTheme: 'light',
   tiktokHandle: 'nagyibrahiem0',
-  facebookUrl: 'https://www.facebook.com/nagy.ibrahim',
-  facebookHandle: 'nagy.ibrahim',
+  facebookUrl: 'https://www.facebook.com/CoachNagyIbrahiem',
+  facebookHandle: 'CoachNagyIbrahiem',
 
   brand: {
     en: 'Nagy Ebrahim',
